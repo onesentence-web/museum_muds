@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나만의 뮷즈 기획 활동지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cheong:#1F6E5C; --red:#D9452B; --yellow:#F2B84B; --blue:#2F5FA8; --green:#3E9C7A;
+    --cream:#FFF8EC; --paper:#FFFFFF; --ink:#2B2B2B; --muted:#5E5A52; --line:#2B2B2B; --soft:#E9E1D2;
+    --ok:#3E9C7A; --warn:#C23A22;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Gowun Dodum",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+  .jua,h1,h2,h3,.btn,.chip,.seg button,label.f,.when,.step{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 16px 120px}
+  header.top{background:var(--cheong);color:#fff;padding:20px 18px 16px}
+  header.top .inner{max-width:560px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  header.top .kicker{font-size:12.5px;opacity:.88;letter-spacing:.04em}
+  header.top h1{font-size:26px;line-height:1.2;margin:2px 0 0}
+  header.top .who{font-size:13px;opacity:.95;margin-top:4px}
+  .dancheong{height:12px;border-bottom:2.5px solid var(--ink);background:repeating-linear-gradient(90deg,#D9452B 0 18px,#F2B84B 18px 30px,#2F5FA8 30px 48px,#FFFFFF 48px 54px,#3E9C7A 54px 72px,#FFFFFF 72px 78px)}
+  .ghost{font-family:Jua,sans-serif;font-size:13px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:6px 12px;box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+  .inapp{background:#FFF1E0;border:2.5px solid var(--ink);border-radius:20px;padding:14px 16px;margin:4px 0 14px;box-shadow:5px 5px 0 var(--red)}
+  .inapp b{font-family:Jua,sans-serif;font-weight:400;color:var(--warn);font-size:16px}
+  .inapp p{margin:4px 0 10px;font-size:14.5px}
+  /* 공모전 안내 */
+  .contest{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:16px;margin:4px 0 14px;box-shadow:5px 5px 0 var(--yellow)}
+  .contest summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+  .contest summary::-webkit-details-marker{display:none}
+  .contest .ttl{font-family:Jua,sans-serif;font-size:20px;line-height:1.25}
+  .contest .ttl small{display:block;font-family:"Gowun Dodum",sans-serif;font-size:13px;color:var(--muted)}
+  .contest .tog{margin-left:auto;font-family:Jua,sans-serif;font-size:12.5px;border:2px solid var(--ink);border-radius:99px;padding:3px 10px;background:var(--cream)}
+  .contest[open] .tog .c{display:none} .contest:not([open]) .tog .o{display:none}
+  .trophy{width:42px;height:42px;flex:none;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center}
+  .prize{margin:14px 0 0;background:#FFF3D6;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:14.5px}
+  .prize b{font-family:Jua,sans-serif;font-weight:400;color:var(--red);font-size:16px}
+  .ctitle{font-family:Jua,sans-serif;font-size:16px;margin:16px 0 8px}
+  .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center}
+  .flow .st{border:2px solid var(--ink);border-radius:14px;padding:8px 4px;background:var(--cream);font-size:12.5px;line-height:1.35}
+  .flow .st b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:15px}
+  .flow .st.fin{background:var(--red);color:#fff}
+  .flow .ar{font-family:Jua,sans-serif;color:var(--muted)}
+  .flow-note{font-size:13px;color:var(--muted);margin-top:8px}
+  .criteria{display:grid;gap:8px}
+  .crit{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+  .crit .tag{font-family:Jua,sans-serif;font-size:15px;color:#fff;border:2px solid var(--ink);border-radius:10px;padding:3px 9px;flex:none}
+  .crit p{margin:0;font-size:14px;line-height:1.45}
+  .crit p b{font-weight:700}
+  .progress{position:sticky;top:0;z-index:5;background:var(--cream);padding:10px 0 8px}
+  .bar{height:16px;background:#fff;border:2.5px solid var(--ink);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(135deg,#D9452B 0 10px,#F2B84B 10px 20px,#3E9C7A 20px 30px,#2F5FA8 30px 40px);transition:width .3s}
+  .progress .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:5px}
+  .progress .meta #progText{font-family:Jua,sans-serif;color:var(--ink);font-size:14px}
+  .card{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:16px;margin:16px 0;box-shadow:5px 5px 0 var(--green)}
+  .card[data-card="2"]{box-shadow:5px 5px 0 var(--red)}
+  .card[data-card="3"]{box-shadow:5px 5px 0 var(--yellow)}
+  .card[data-card="4"]{box-shadow:5px 5px 0 var(--blue)}
+  .card[data-card="5"]{box-shadow:5px 5px 0 var(--red)}
+  .card h2{font-size:20px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+  .step{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-size:17px;border:2.5px solid var(--ink)}
+  .card.done .step{background:var(--ok)}
+  .card.done .step::after{content:"✓";font-size:18px}
+  .card.done .step span{display:none}
+  .when{font-size:12px;color:#B5361F;background:#FDE9E4;border-radius:99px;padding:3px 9px;margin-left:auto}
+  .hint{font-size:14px;color:var(--muted);margin:4px 0 12px}
+  label.f{display:block;font-size:15px;margin:16px 0 6px}
+  label.f .req{color:var(--red);margin-left:2px}
+  .sub{font-size:13px;color:var(--muted);margin:-2px 0 6px}
+  input[type=text],input[type=number],input[type=tel],select,textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#FFFDF7;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;-webkit-appearance:none;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(242,184,75,.7)}
+  .count{font-size:12px;color:var(--muted);text-align:right;margin-top:3px}
+  .rowx{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .checks label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;margin-bottom:8px;font-size:15px}
+  .checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--green)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:6px 12px;font-size:13.5px;color:var(--ink)}
+  .chip:active{background:var(--yellow)}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .seg button{font-size:14.5px;padding:10px 4px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+  .seg button.on{background:var(--blue);color:#fff}
+  .keepchange{display:grid;gap:10px}
+  .kc{border-radius:14px;padding:10px 12px 12px;border:2px solid var(--ink)}
+  .kc.keep{background:#E6F3EC}
+  .kc.change{background:#FDE9E4}
+  .kc label.f{margin-top:0}
+  .photo-box{border:2.5px dashed var(--ink);border-radius:16px;background:#FFF3D6;min-height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:14px;color:var(--muted);font-size:14px}
+  .photo-box img{max-width:100%;max-height:320px;border-radius:10px;display:block}
+  .photo-box svg{margin-bottom:6px}
+  .photo-actions{display:flex;gap:8px;margin-top:10px}
+  .photo-actions .btn{flex:1}
+  .btn{font-size:16px;border:2.5px solid var(--ink);border-radius:14px;padding:11px 14px;cursor:pointer;text-decoration:none;text-align:center;display:inline-block;box-shadow:3px 3px 0 var(--ink);color:var(--ink);background:#fff}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn.primary{background:var(--blue);color:#fff}
+  .btn.rust{background:var(--red);color:#fff}
+  .btn.warn{background:var(--red);color:#fff}
+  .btn.line{background:#fff;color:var(--ink)}
+  .btn.plain{background:transparent;color:var(--muted);text-decoration:underline;padding:8px;border:none;box-shadow:none;font-family:"Gowun Dodum",sans-serif}
+  .btn.small{font-size:14px;padding:8px 12px}
+  .btn.block{width:100%;display:block}
+  .btn:disabled{opacity:.55}
+  input[type=file]{display:none}
+  .prompt{background:#1F3A33;color:#F6F0DE;border-radius:14px;border:2px solid var(--ink);padding:14px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:keep-all}
+  .prompt .miss{color:#F2B84B}
+  .howto{margin:10px 0 0;padding-left:20px;font-size:14px}
+  .howto li{margin-bottom:4px}
+  .tip{background:#FFF3D6;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:13.5px;margin-top:10px}
+  .tip b{font-family:Jua,sans-serif;font-weight:400;color:var(--red);font-size:15px}
+  .card.final{box-shadow:5px 5px 0 var(--yellow);border-width:3px}
+  .finish{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .finish li{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:12px}
+  .finish .head{display:flex;align-items:center;gap:10px;font-family:Jua,sans-serif;font-size:16px}
+  .finish .box{width:26px;height:26px;border-radius:8px;border:2.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex:none;background:#fff}
+  .finish li.ok{background:#E6F3EC}
+  .finish li.ok .box{background:var(--ok)}
+  .finish li.ok .box::after{content:"✓"}
+  .finish .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .finish .acts .btn{flex:1}
+  .finish .note{font-size:13px;color:var(--muted);margin-top:6px}
+  .saved-list{display:grid;gap:8px;margin:6px 0 4px}
+  .saved-list button{font-family:Jua,sans-serif;text-align:left;border:2px solid var(--ink);background:#E6F3EC;border-radius:14px;padding:10px 12px;font-size:16px;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+  .saved-list button span{display:block;font-family:"Gowun Dodum",sans-serif;font-size:12.5px;color:var(--muted)}
+  .undo{background:#E8EEF8;border:2px solid var(--ink);border-radius:14px;padding:12px;font-size:14px;display:flex;align-items:center;gap:10px}
+  .undo span{flex:1}
+  .tools{display:grid;gap:8px;margin-top:18px}
+  footer.dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:2.5px solid var(--ink);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+  footer.dock .inner{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  footer.dock .status{flex:1;font-size:12.5px;color:var(--muted);line-height:1.35}
+  footer.dock .status b{font-family:Jua,sans-serif;font-weight:400;color:var(--ink);font-size:15px}
+  footer.dock .status.need b{color:var(--warn)}
+  footer.dock .btn{padding:11px 20px;font-size:17px}
+  footer.dock.typing{display:none}
+  .btn.rust.pulse{box-shadow:3px 3px 0 var(--ink),0 0 0 4px rgba(242,184,75,.8)}
+  .login{background:var(--paper);border:2.5px solid var(--ink);border-radius:22px;padding:18px 16px;box-shadow:5px 5px 0 var(--green)}
+  .login h2{margin:0 0 4px;font-size:21px}
+  .login h3{margin:0 0 2px;font-size:17px}
+  .err{color:var(--warn);font-size:14px;font-weight:700;min-height:20px;margin-top:10px}
+  .codehint{font-size:13px;color:var(--muted);margin-top:6px}
+  .hidden{display:none!important}
+  .modal-bg{position:fixed;inset:0;background:rgba(31,42,38,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal{background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--yellow);max-width:420px;width:100%;padding:20px 18px 16px;max-height:92vh;overflow:auto}
+  .modal p{margin:0 0 16px;font-size:15.5px;white-space:pre-line}
+  .modal .row{display:flex;gap:8px}
+  .modal .row .btn{flex:1}
+  .modal .stack{display:grid;gap:10px}
+  .modal img.cardimg{max-height:52vh;object-fit:contain;width:100%;border-radius:10px;border:2px solid var(--ink);display:block;margin-bottom:10px;-webkit-touch-callout:default}
+  .modal .small{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 10px}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:70;max-width:88vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <div>
+      <div class="kicker">중3 전환기 · 박물관 연계</div>
+      <h1>나만의 뮷즈 기획 활동지</h1>
+      <div class="who" id="who"></div>
+    </div>
+    <button class="ghost hidden" id="btnExit" type="button">나가기</button>
+  </div>
+</header>
+<div class="dancheong"></div>
+
+<div class="wrap">
+
+  <!-- 카카오톡·인스타 등 앱 안 브라우저 경고 -->
+  <div class="inapp hidden" id="inapp">
+    <b>⚠ 지금은 앱 안의 브라우저로 열려 있어요</b>
+    <p id="inappMsg">이대로 하면 사진 올리기와 이미지 저장이 안 될 수 있어요. 크롬이나 사파리로 열어 주세요.</p>
+    <div class="photo-actions" style="margin-top:0">
+      <button class="btn warn" type="button" id="btnOpenExt" style="font-size:14px;padding:12px 8px">크롬·사파리로 열기</button>
+      <button class="btn line" type="button" id="btnCopyLink">링크 복사</button>
+    </div>
+  </div>
+
+  <!-- 공모전 안내 -->
+  <details class="contest" id="contest" open>
+    <summary>
+      <span class="trophy"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.4M17 6h2.5a2.5 2.5 0 0 1-2.6 3.4M12 14v3M8.5 20h7M9.5 17h5"/></svg></span>
+      <span class="ttl">나만의 뮷즈 공모전<small>최종 2작품에 진짜 뮷즈 상품을 드려요!</small></span>
+      <span class="tog"><span class="o">접기</span><span class="c">펼치기</span></span>
+    </summary>
+    <div class="prize">오늘 기획한 굿즈로 공모전에 참가해요. 학생 투표로 뽑힌 <b>최종 2명</b>에게 <b>국립중앙박물관 굿즈(뮷즈)</b>를 선물로 드려요.</div>
+
+    <div class="ctitle">어떻게 뽑나요?</div>
+    <div class="flow">
+      <div class="st"><b>① 반 투표</b>반 패들렛<br>좋아요 투표</div>
+      <div class="ar">→</div>
+      <div class="st"><b>반 대표</b>반마다<br>1작품씩, 4작품</div>
+      <div class="ar">→</div>
+      <div class="st fin"><b>② 결선</b>전체 투표로<br>최종 2작품</div>
+    </div>
+    <div class="flow-note">결선에서는 이름을 가리고 작품만 보고 투표해요.</div>
+
+    <div class="ctitle">무엇을 보고 투표하나요?</div>
+    <div class="criteria">
+      <div class="crit"><span class="tag" style="background:#1F6E5C">역사성</span><p><b>유물을 잘 알고 만들었나?</b><br>유물이 언제, 무엇에 쓰였는지 정확하게 알고, 그 이야기가 굿즈에 담겨 있어요.</p></div>
+      <div class="crit"><span class="tag" style="background:#D9452B">창의성</span><p><b>새롭게 바꿨나?</b><br>유물의 모양·무늬·상징을 살리면서, 생각지 못한 물건이나 쓰임으로 바꿨어요.</p></div>
+      <div class="crit"><span class="tag" style="background:#2F5FA8">실용성</span><p><b>진짜 갖고 싶나?</b><br>누가 언제 쓰는지 분명하고, 실제로 쓰고 싶고 사고 싶은 물건이에요.</p></div>
+    </div>
+  </details>
+
+  <!-- 시작 화면 -->
+  <section id="loginView" class="login">
+    <div id="savedWrap" class="hidden" style="margin-bottom:16px">
+      <h3>이 폰에 저장된 기록 이어 쓰기</h3>
+      <div class="hint" style="margin-bottom:6px">내 이름을 누르고 복구 코드를 넣으면 쓰던 내용이 그대로 열려요.</div>
+      <div class="saved-list" id="savedList"></div>
+    </div>
+    <h2>시작하기</h2>
+    <div class="hint" style="margin-bottom:4px">쓴 내용은 이 폰에 자동 저장돼요. 다른 폰에서 이어 쓰려면 같은 정보와 복구 코드를 넣으면 돼요(제출한 적이 있을 때).</div>
+    <div class="two">
+      <div>
+        <label class="f" for="lgCls">반</label>
+        <input type="number" id="lgCls" inputmode="numeric" min="1" max="20" placeholder="예: 3">
+      </div>
+      <div>
+        <label class="f" for="lgNum">번호</label>
+        <input type="number" id="lgNum" inputmode="numeric" min="1" max="40" placeholder="예: 12">
+      </div>
+    </div>
+    <label class="f" for="lgName">이름</label>
+    <input type="text" id="lgName" autocomplete="off" placeholder="이름">
+    <label class="f" for="lgCode">복구 코드 (숫자 4자리)</label>
+    <input type="tel" id="lgCode" inputmode="numeric" maxlength="4" placeholder="내가 정하는 숫자 4자리">
+    <div class="codehint">처음이면 원하는 숫자 4자리를 정하세요. 꼭 기억해 두세요!</div>
+    <div class="err" id="lgErr"></div>
+    <button class="btn primary block" id="btnStart" type="button">시작하기</button>
+  </section>
+
+  <!-- 활동지 -->
+  <main id="sheetView" class="hidden">
+
+    <div class="progress">
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="meta"><span id="progText">필수 0/13</span><span id="saveText">자동 저장 준비</span></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <section class="card" data-card="1">
+      <h2><span class="step"><span>1</span></span>내 유물 정하기<span class="when">1차시</span></h2>
+      <div class="hint">앨범 사진과 미션 페이지 관찰 메모를 다시 보고, 굿즈로 만들 유물 하나를 골라 소개해요.</div>
+
+      <label class="f">참고한 유물 사진<span class="req">*</span></label>
+      <div class="photo-box">
+        <div id="photoEmpty"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#2B2B2B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 8h14M18 8c0 3-9 6-9 17 0 9 6 15 15 15s15-6 15-15c0-11-9-14-9-17"/><path d="M15 26c4 2 14 2 18 0" stroke="#D9452B"/></svg><br>박물관에서 찍은 유물 사진을 올려 주세요.<br>사진이 없으면 e뮤지엄에서 찾은 이미지도 괜찮아요.</div>
+        <img id="photoImg" class="hidden" alt="내가 고른 유물 사진">
+      </div>
+      <div class="photo-actions">
+        <button class="btn line" type="button" id="btnPhoto">사진 고르기</button>
+        <button class="btn plain hidden" type="button" id="btnPhotoDel">사진 빼기</button>
+      </div>
+      <input type="file" id="photoInput" accept="image/*">
+
+      <label class="f" for="artifactName">유물 이름<span class="req">*</span></label>
+      <input type="text" id="artifactName" data-f="artifactName" maxlength="40" placeholder="설명판에 적힌 이름">
+
+      <label class="f" for="era">시대<span class="req">*</span></label>
+      <select id="era" data-f="era">
+        <option value="">골라 주세요</option>
+        <option>선사 시대</option>
+        <option>고조선·여러 나라</option>
+        <option>삼국 시대</option>
+        <option>남북국 시대(통일 신라·발해)</option>
+        <option>고려</option>
+        <option>조선</option>
+        <option>대한제국·근대</option>
+        <option>잘 모르겠어요</option>
+      </select>
+
+      <label class="f" for="history">유물 기본 설명 (2~3문장)<span class="req">*</span></label>
+      <div class="sub">무엇에 쓰였고, 어떻게 생겼고, 왜 중요한지 설명판이나 e뮤지엄을 읽고 <b>복사하지 말고 내 말로</b> 써요. 어려우면 '빈칸 틀 넣기'를 눌러 ○△□ 자리를 채워요.</div>
+      <textarea id="history" data-f="history" maxlength="150" placeholder="무엇에 쓰였는지 / 어떻게 생겼는지 / 왜 중요한지"></textarea>
+      <div class="rowx">
+        <button class="chip" type="button" id="btnFrame">빈칸 틀 넣기</button>
+        <div class="count" data-count="history"></div>
+      </div>
+
+      <label class="f" for="source">설명의 근거는 어디서 찾았나요?</label>
+      <select id="source" data-f="source">
+        <option value="">골라 주세요</option>
+        <option>전시 설명판(사진)</option>
+        <option>e뮤지엄 검색</option>
+        <option>미션 페이지 관찰 메모</option>
+        <option>기타</option>
+      </select>
+
+      <label class="f">이 유물, 굿즈로 괜찮을까? (해당하면 체크)</label>
+      <div class="checks">
+        <label><input type="checkbox" data-f="checkStory"> 들려줄 역사 이야기가 있다</label>
+        <label><input type="checkbox" data-f="checkShape"> 눈에 띄는 모양이나 무늬가 있다</label>
+      </div>
+
+      <label class="f" for="reason">이 유물을 고른 이유 (1문장)<span class="req">*</span></label>
+      <textarea id="reason" data-f="reason" maxlength="100" style="min-height:64px" placeholder="예: ○○ 모양이 △△해서 □□로 만들기 좋다"></textarea>
+      <div class="count" data-count="reason"></div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" data-card="2">
+      <h2><span class="step"><span>2</span></span>남길 것과 바꿀 것<span class="when">1차시</span></h2>
+      <div class="hint">선생님과 본 뮷즈 사례처럼, 내 굿즈에 무엇을 남기고 무엇을 바꿀지 정해요.</div>
+      <div class="keepchange">
+        <div class="kc keep">
+          <label class="f" for="keep">남긴 것: 유물에서 가져올 특징<span class="req">*</span></label>
+          <textarea id="keep" data-f="keep" maxlength="120" style="min-height:64px" placeholder="모양, 무늬, 색, 상징 중에서"></textarea>
+        </div>
+        <div class="kc change">
+          <label class="f" for="change">바꾼 것: 크기·재료·쓰임<span class="req">*</span></label>
+          <textarea id="change" data-f="change" maxlength="120" style="min-height:64px" placeholder="무엇을 어떻게 바꿨는지"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card" data-card="3">
+      <h2><span class="step"><span>3</span></span>어떤 굿즈로 만들까<span class="when">1차시</span></h2>
+      <div class="hint">종류는 자유예요. 실제로 쓰고 싶은 물건 하나를 정해요.</div>
+      <label class="f" for="goodsType">어떤 물건인가요?<span class="req">*</span></label>
+      <input type="text" id="goodsType" data-f="goodsType" maxlength="30" placeholder="예: 무드등 (직접 쓰거나 아래에서 고르기)">
+      <div class="chips">
+        <button class="chip" type="button" data-chip="무드등">무드등</button>
+        <button class="chip" type="button" data-chip="키링">키링</button>
+        <button class="chip" type="button" data-chip="스티커">스티커</button>
+        <button class="chip" type="button" data-chip="책갈피">책갈피</button>
+        <button class="chip" type="button" data-chip="필통">필통</button>
+        <button class="chip" type="button" data-chip="텀블러">텀블러</button>
+        <button class="chip" type="button" data-chip="우산">우산</button>
+        <button class="chip" type="button" data-chip="폰 케이스">폰 케이스</button>
+      </div>
+      <label class="f" for="usage">누가, 언제 쓰나요? (1문장)<span class="req">*</span></label>
+      <textarea id="usage" data-f="usage" maxlength="100" style="min-height:64px" placeholder="예: 시험 기간 중학생이 책상에서"></textarea>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="card" data-card="4">
+      <h2><span class="step"><span>4</span></span>이름 붙이기<span class="when">1차시</span></h2>
+      <div class="hint">제품 이름과, 포장이나 태그에 들어갈 역사 소개 한 줄을 써요.</div>
+      <label class="f" for="productName">제품 이름<span class="req">*</span></label>
+      <input type="text" id="productName" data-f="productName" maxlength="20" placeholder="사고 싶어지는 이름">
+      <label class="f" for="oneLine">역사 소개 한 줄<span class="req">*</span></label>
+      <input type="text" id="oneLine" data-f="oneLine" maxlength="50" placeholder="예: ○○ 시대 사람들이 ~하던 □□">
+      <div class="count" data-count="oneLine"></div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="card" data-card="5">
+      <h2><span class="step"><span>5</span></span>굿즈 시안 만들기<span class="when">2차시</span></h2>
+      <div class="hint">생성형 AI로 시안을 만들어요. AI를 쓸 수 없으면 종이에 그려 사진으로 올려도 돼요.</div>
+
+      <label class="f">시안을 어떻게 만들까요?</label>
+      <div class="seg" id="toolSeg">
+        <button type="button" data-tool="ChatGPT">ChatGPT</button>
+        <button type="button" data-tool="다른 AI">다른 AI</button>
+        <button type="button" data-tool="손그림">손그림</button>
+      </div>
+
+      <div id="aiArea">
+        <label class="f">AI에 넣을 프롬프트</label>
+        <div class="sub">1~4단계에 쓴 내용으로 자동으로 만들어져요. 주황색 칸은 아직 비어 있는 곳이에요.</div>
+        <div class="prompt" id="promptBox"></div>
+        <div class="photo-actions">
+          <button class="btn primary" type="button" id="btnPrompt">프롬프트 복사</button>
+          <a class="btn line" id="btnGpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a>
+        </div>
+        <ol class="howto">
+          <li>프롬프트를 복사해 AI에 붙여 넣어요. <b>유물 사진도 함께 첨부</b>하면 더 비슷하게 그려 줘요.</li>
+          <li>나온 그림을 길게 눌러 사진에 저장해요. 저장이 안 되면 <b>화면 캡처</b>해도 괜찮아요.</li>
+          <li>이 활동지로 돌아와 아래에 그림을 올려요. (쓴 내용은 그대로 남아 있어요)</li>
+        </ol>
+        <div class="tip"><b>수정 요청은 2번까지!</b> 마음에 안 들면 이렇게 고쳐 달라고 해요.<br>
+          · "유물의 무늬가 더 잘 보이게 다시 그려 줘"<br>
+          · "색을 유물 색처럼 바꿔 줘"<br>
+          · "실제로 쓰는 장면으로 그려 줘"</div>
+      </div>
+      <div id="handArea" class="hidden">
+        <div class="tip"><b>손그림 시안</b><br>A5 종이에 굿즈를 그리고, 유물에서 가져온 특징이 잘 보이게 색칠해요. 다 그리면 밝은 곳에서 위에서 내려다보며 찍어요.</div>
+      </div>
+
+      <label class="f">완성한 굿즈 시안<span class="req">*</span></label>
+      <div class="photo-box">
+        <div id="aiEmpty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.4-2.1-.7-1.3.2-2.9 1.7-2.9H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2" fill="#D9452B" stroke="none"/><circle cx="10.5" cy="7" r="1.2" fill="#F2B84B" stroke="none"/><circle cx="15" cy="7.5" r="1.2" fill="#3E9C7A" stroke="none"/></svg><br>AI 그림, 캡처 화면, 손그림 사진 모두 괜찮아요.</div>
+        <img id="aiImg" class="hidden" alt="굿즈 시안">
+      </div>
+      <div class="photo-actions">
+        <button class="btn line" type="button" id="btnAi">시안 올리기</button>
+        <button class="btn plain hidden" type="button" id="btnAiDel">시안 빼기</button>
+      </div>
+      <input type="file" id="aiInput" accept="image/*">
+
+      <label class="f" for="designNote" id="designNoteLabel">AI 그림에서 내 기획과 다른 점, 고쳐 달라고 한 점<span class="req">*</span></label>
+      <textarea id="designNote" data-f="designNote" maxlength="100" style="min-height:64px" placeholder="예: 처음엔 무늬가 중국 도자기 같아서 유물처럼 하얗게 바꿔 달라고 했다"></textarea>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="card final" data-card="6">
+      <h2><span class="step"><span>6</span></span>기획안 완성하고 올리기<span class="when">2차시</span></h2>
+      <div class="hint">쓴 내용과 사진, 시안을 한 장의 기획안 이미지로 만들고 아래 순서대로 마무리해요.</div>
+      <div class="checks" style="margin-bottom:10px">
+        <label><input type="checkbox" id="optName"> 기획안 이미지에 내 이름 넣기</label>
+      </div>
+      <button class="btn rust block" type="button" id="btnCard">기획안 이미지 만들기</button>
+      <div class="sub" style="margin-top:8px">이미지를 만들면 선생님께도 자동으로 제출돼요.</div>
+
+      <ul class="finish">
+        <li id="fin1"><div class="head"><span class="box"></span>① 선생님께 제출</div>
+          <div class="note" id="fin1note">기획안 이미지를 만들면 자동으로 제출돼요.</div></li>
+        <li id="fin2"><div class="head"><span class="box"></span>② 기획안 이미지를 사진에 저장</div>
+          <div class="acts"><button class="btn line small" type="button" id="btnReopen">이미지 다시 보기</button></div></li>
+        <li id="fin3"><div class="head"><span class="box"></span>③ 우리 반 패들렛에 올리기</div>
+          <div class="note">패들렛 제목은 <b>제품 이름 | 내 이름</b>으로 쓰고, 저장한 기획안 이미지를 첨부해요.</div>
+          <div class="acts">
+            <button class="btn line small" type="button" id="btnTitle">제목 복사</button>
+            <a class="btn primary small" id="btnPadlet" href="https://padlet.com/onesentence/padlet-s026123vx2j93e5q2byi" target="_blank" rel="noopener">패들렛 열기</a>
+          </div>
+          <div class="acts"><button class="btn plain small" type="button" id="btnPadletDone">패들렛에 다 올렸어요</button></div></li>
+      </ul>
+    </section>
+
+    <div class="tools">
+      <div class="undo hidden" id="undoBox"><span>방금 지운 내용을 되돌릴 수 있어요.</span><button class="btn primary small" type="button" id="btnUndo">되돌리기</button></div>
+      <button class="btn plain" type="button" id="btnReset">처음부터 다시 쓰기</button>
+    </div>
+  </main>
+</div>
+
+<footer class="dock hidden" id="dock">
+  <div class="inner">
+    <div class="status" id="submitStatus"><b>아직 제출 전</b><br>다 쓰면 제출을 눌러요</div>
+    <button class="btn rust" type="button" id="btnSubmit">제출하기</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 선생님 설정 ===== */
+// 앱스 스크립트 웹앱 배포 URL을 따옴표 안에 붙여 넣으세요. (비워 두면 이 폰에만 저장돼요)
+const API_URL = '';
+const PADLET_URL = 'https://padlet.com/onesentence/padlet-s026123vx2j93e5q2byi';
+/* ===================== */
+
+const LS = 'mudsWs2_';
+const REC_RE = /^mudsWs2_(\d+)_(\d+)$/;
+const REQUIRED = ['photo','artifactName','era','history','reason','keep','change','goodsType','usage','productName','oneLine','aiImage','designNote'];
+const CARD_REQ = {1:['photo','artifactName','era','history','reason'],2:['keep','change'],3:['goodsType','usage'],4:['productName','oneLine'],5:['aiImage','designNote'],6:['cardMade','saved','padlet']};
+const PLAN_FIELDS = ['keep','change','goodsType','usage','productName','oneLine','designTool','designNote'];
+const FRAME = '○○ 시대에 △△에 쓰던 유물이다. □□ 모양이 특징이고, ☆☆해서 중요하다.';
+const IMG_FIELDS = {photo:{img:'photoImg',empty:'photoEmpty',del:'btnPhotoDel',btn:'btnPhoto',on:'다른 사진으로 바꾸기',off:'사진 고르기'},
+                    aiImage:{img:'aiImg',empty:'aiEmpty',del:'btnAiDel',btn:'btnAi',on:'다른 시안으로 바꾸기',off:'시안 올리기'}};
+
+let S = null, saveTimer = null, lastCard = null;
+const $ = id => document.getElementById(id);
+
+/* ---------- 앱 안 브라우저(카카오톡 등) 감지 ---------- */
+(function(){
+  const ua = navigator.userAgent || '';
+  const inApp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|everytimeApp|DaumApps|BAND\//i.test(ua);
+  if(!inApp) return;
+  $('inapp').classList.remove('hidden');
+  const isKakao = /KAKAOTALK/i.test(ua), isAndroid = /Android/i.test(ua);
+  if(!isKakao && !isAndroid){
+    $('inappMsg').textContent = '이대로 하면 사진 올리기와 이미지 저장이 안 될 수 있어요. 화면의 ⋯ 또는 공유 버튼을 눌러 "Safari로 열기"를 골라 주세요.';
+  }
+  $('btnOpenExt').onclick = ()=>{
+    const url = location.href;
+    if(isKakao) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+    else if(isAndroid) location.href = 'intent://' + url.replace(/^https?:\/\//,'') + '#Intent;scheme=https;package=com.android.chrome;end';
+    else toast('⋯ 버튼 → Safari로 열기를 눌러 주세요');
+  };
+  $('btnCopyLink').onclick = ()=> copyText(location.href, '링크를 복사했어요. 크롬이나 사파리에 붙여 넣으세요');
+})();
+
+/* ---------- 저장소 ---------- */
+function keyOf(p){ return LS + p.cls + '_' + p.num; }
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+function persist(){
+  if(!S) return;
+  S.updatedAt = Date.now();
+  const ok = lsSet(keyOf(S.profile), S);
+  $('saveText').textContent = ok ? '이 폰에 저장됨 ' + timeStr(new Date()) : '⚠ 폰 저장 실패: 제출을 눌러 주세요';
+}
+function touch(){ if(!S) return; S.cardMade=false; S.fin.saved=false; S.fin.padlet=false; }
+function schedule(){
+  if(S && S.submittedAt) S.changedAfterSubmit = true;
+  clearTimeout(saveTimer); $('saveText').textContent = '저장 중…'; saveTimer = setTimeout(persist, 400); refresh();
+}
+
+/* ---------- 유틸 ---------- */
+function timeStr(d){ return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2400); }
+function modal(html){ const bg=document.createElement('div'); bg.className='modal-bg'; bg.innerHTML='<div class="modal">'+html+'</div>'; document.body.appendChild(bg); return bg; }
+function ask(msg, okText='확인', cancelText='취소'){
+  return new Promise(res=>{
+    const bg=modal('<p></p><div class="row"><button class="btn line" type="button">'+cancelText+'</button><button class="btn primary" type="button">'+okText+'</button></div>');
+    bg.querySelector('p').textContent=msg;
+    const [c,o]=bg.querySelectorAll('button');
+    c.onclick=()=>{bg.remove();res(false)}; o.onclick=()=>{bg.remove();res(true)};
+  });
+}
+function val(f){ return (S.data[f] || '').toString().trim(); }
+function filled(f){
+  if(f==='photo') return !!S.photo;
+  if(f==='aiImage') return !!S.aiImage;
+  if(f==='cardMade') return !!S.cardMade;
+  if(f==='saved') return !!S.fin.saved;
+  if(f==='padlet') return !!S.fin.padlet;
+  if(f==='history') return !!val('history') && !/[○△□☆]/.test(val('history'));
+  return !!val(f);
+}
+async function copyText(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); toast(okMsg); return; }catch(e){}
+  const ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast(okMsg); }catch(_){ toast('복사가 안 돼요. 길게 눌러 직접 복사해 주세요'); }
+  ta.remove();
+}
+
+/* ---------- 시작 ---------- */
+function blankRecord(p){ return {profile:p, data:{designTool:'ChatGPT'}, photo:'', aiImage:'', dirty:{}, submittedAt:'', changedAfterSubmit:false, cardMade:false, fin:{saved:false,padlet:false}, showName:false}; }
+function normalize(rec){ const r = Object.assign(blankRecord(rec.profile), rec); r.dirty = r.dirty || {}; r.fin = Object.assign({saved:false,padlet:false}, r.fin||{}); r.data = r.data || {}; if(!r.data.designTool) r.data.designTool='ChatGPT'; return r; }
+
+function savedRecords(){
+  const out=[];
+  try{
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i); if(!REC_RE.test(k)) continue;
+      const r=lsGet(k); if(r && r.profile) out.push(r);
+    }
+  }catch(e){}
+  return out.sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+}
+function renderSaved(){
+  const list = savedRecords(), box=$('savedList');
+  $('savedWrap').classList.toggle('hidden', !list.length);
+  box.innerHTML='';
+  list.forEach(r=>{
+    const b=document.createElement('button'); b.type='button';
+    const when = r.updatedAt ? new Date(r.updatedAt) : null;
+    b.textContent = r.profile.cls+'반 '+r.profile.num+'번 '+r.profile.name;
+    const sp=document.createElement('span'); sp.textContent = (when? (when.getMonth()+1)+'/'+when.getDate()+' '+timeStr(when)+' 저장' : '저장된 기록') + ' · 눌러서 이어 쓰기';
+    b.appendChild(sp);
+    b.onclick=()=>{
+      $('lgCls').value=r.profile.cls; $('lgNum').value=r.profile.num; $('lgName').value=r.profile.name; $('lgCode').value='';
+      $('lgErr').textContent=''; $('lgCode').focus();
+      toast('복구 코드 4자리를 넣고 시작하기를 눌러요');
+    };
+    box.appendChild(b);
+  });
+}
+
+async function start(){
+  const p = {cls:$('lgCls').value.trim(), num:$('lgNum').value.trim(), name:$('lgName').value.trim(), code:$('lgCode').value.trim()};
+  const err = $('lgErr'); err.textContent='';
+  if(!p.cls || !p.num || !p.name){ err.textContent='반, 번호, 이름을 모두 써 주세요.'; return; }
+  p.cls = String(parseInt(p.cls,10)); p.num = String(parseInt(p.num,10));
+  if(p.cls==='NaN' || p.num==='NaN' || p.cls==='0' || p.num==='0'){ err.textContent='반과 번호는 숫자로만 써 주세요.'; return; }
+  if(!/^\d{4}$/.test(p.code)){ err.textContent='복구 코드는 숫자 4자리예요.'; return; }
+
+  const local = lsGet(keyOf(p));
+  if(local && local.profile){
+    if(local.profile.code !== p.code){ err.textContent='복구 코드가 달라요. 기억이 안 나면 선생님께 말해 주세요.'; return; }
+    S = normalize(local); S.profile.name = p.name;
+  } else if(API_URL){
+    $('btnStart').disabled=true; $('btnStart').textContent='기록 찾는 중…';
+    try{
+      const q = new URLSearchParams({action:'load', cls:p.cls, num:p.num, name:p.name, code:p.code});
+      const r = await (await fetch(API_URL + '?' + q.toString())).json();
+      if(r.ok && r.found){ S = blankRecord(p); S.data = Object.assign(S.data, r.data || {}); S.photo = r.photo || ''; S.aiImage = r.aiImage || ''; S.submittedAt = r.savedAt || ''; toast('제출했던 기록을 불러왔어요'); }
+      else if(r.error==='code'){ err.textContent='제출된 기록의 복구 코드와 달라요. 선생님께 말해 주세요.'; return; }
+      else if(r.error==='name'){ err.textContent='이 반·번호로 다른 이름이 제출되어 있어요. 반과 번호를 확인해 주세요.'; return; }
+      else { S = blankRecord(p); }
+    }catch(e){ S = blankRecord(p); toast('인터넷이 불안정해요. 새로 시작할게요'); }
+    finally{ $('btnStart').disabled=false; $('btnStart').textContent='시작하기'; }
+  } else {
+    S = blankRecord(p);
+  }
+  persist();
+  try{ sessionStorage.setItem(LS+'active', keyOf(S.profile)); }catch(e){}
+  openSheet();
+}
+
+function openSheet(){
+  $('loginView').classList.add('hidden');
+  $('sheetView').classList.remove('hidden');
+  $('dock').classList.remove('hidden');
+  $('btnExit').classList.remove('hidden');
+  $('who').textContent = S.profile.cls + '반 ' + S.profile.num + '번 ' + S.profile.name;
+  document.querySelectorAll('[data-f]').forEach(el=>{
+    const v = S.data[el.dataset.f];
+    if(el.type==='checkbox') el.checked = !!v; else el.value = v || '';
+  });
+  $('optName').checked = !!S.showName;
+  $('contest').open = !S.seenContest; S.seenContest = true;
+  showImg('photo'); showImg('aiImage');
+  $('undoBox').classList.toggle('hidden', !lsGet(keyOf(S.profile)+'_bak'));
+  refresh();
+  window.scrollTo(0,0);
+}
+
+/* ---------- 입력 ---------- */
+document.querySelectorAll('[data-f]').forEach(el=>{
+  const ev = (el.tagName==='SELECT' || el.type==='checkbox') ? 'change' : 'input';
+  el.addEventListener(ev, ()=>{
+    S.data[el.dataset.f] = el.type==='checkbox' ? el.checked : el.value;
+    touch(); schedule();
+  });
+});
+document.querySelectorAll('[data-chip]').forEach(b=>{
+  b.addEventListener('click', ()=>{ const i=$('goodsType'); i.value=b.dataset.chip; S.data.goodsType=i.value; touch(); schedule(); });
+});
+document.querySelectorAll('[data-tool]').forEach(b=>{
+  b.addEventListener('click', ()=>{ S.data.designTool=b.dataset.tool; touch(); schedule(); });
+});
+$('history').addEventListener('paste', e=>{
+  const t = (e.clipboardData && e.clipboardData.getData('text')) || '';
+  if(t.length > 40) setTimeout(()=>toast('복사한 글은 내 말로 바꿔 써 주세요'), 50);
+});
+$('btnFrame').onclick = ()=>{
+  const t=$('history');
+  if(t.value.trim()){ toast('칸이 비어 있을 때만 틀을 넣을 수 있어요'); return; }
+  t.value = FRAME; S.data.history = FRAME; touch(); schedule(); t.focus();
+};
+$('optName').onchange = ()=>{ S.showName = $('optName').checked; touch(); persist(); refresh(); };
+
+/* ---------- 사진 (유물 사진, 시안) ---------- */
+function readImage(file, max, cb){
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      const scale = Math.min(1, max/Math.max(img.width,img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width*scale); c.height = Math.round(img.height*scale);
+      const g = c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height);
+      g.drawImage(img,0,0,c.width,c.height);
+      cb(c.toDataURL('image/jpeg', 0.75));
+    };
+    img.onerror = ()=> toast('이 사진은 열 수 없어요. 다른 사진을 골라 주세요');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function bindImage(field, inputId){
+  const m = IMG_FIELDS[field];
+  $(m.btn).onclick = ()=> $(inputId).click();
+  $(inputId).onchange = e=>{
+    const file = e.target.files && e.target.files[0]; e.target.value='';
+    if(!file) return;
+    readImage(file, 1024, url=>{ S[field]=url; S.dirty[field]=true; touch(); showImg(field); schedule(); });
+  };
+  $(m.del).onclick = async ()=>{
+    if(!(await ask('이 이미지를 뺄까요?','빼기'))) return;
+    S[field]=''; S.dirty[field]=true; touch(); showImg(field); schedule();
+  };
+}
+function showImg(field){
+  const m = IMG_FIELDS[field], has = !!S[field];
+  $(m.img).classList.toggle('hidden', !has);
+  $(m.empty).classList.toggle('hidden', has);
+  $(m.del).classList.toggle('hidden', !has);
+  $(m.btn).textContent = has ? m.on : m.off;
+  if(has) $(m.img).src = S[field]; else $(m.img).removeAttribute('src');
+}
+bindImage('photo','photoInput');
+bindImage('aiImage','aiInput');
+
+/* ---------- AI 프롬프트 ---------- */
+function buildPrompt(forCopy){
+  const slot = (f, label)=> val(f) || (forCopy ? '('+label+')' : '\u0001('+label+' 칸을 먼저 써요)\u0002');
+  return '국립중앙박물관 기념품 브랜드 "뮷즈"에서 팔 것 같은 굿즈 디자인 시안 이미지를 만들어 줘.\n\n'
+    + '- 모티프 유물: ' + slot('artifactName','유물 이름') + ' (' + slot('era','시대') + ')\n'
+    + '- 유물에서 살릴 특징: ' + slot('keep','남긴 것') + '\n'
+    + '- 바꾼 점: ' + slot('change','바꾼 것') + '\n'
+    + '- 상품 종류: ' + slot('goodsType','굿즈 종류') + '\n'
+    + '- 사용 장면: ' + slot('usage','누가 언제') + '\n\n'
+    + '실제로 판매하는 상품 사진처럼, 밝은 단색 배경에 제품 하나를 정면에서 깔끔하게 보여 줘. '
+    + '유물의 모양과 무늬가 잘 드러나게 하고, 이미지 안에 글자는 넣지 마.';
+}
+function renderPrompt(){
+  const esc = s=> s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  $('promptBox').innerHTML = esc(buildPrompt(false)).replace(/\u0001/g,'<span class="miss">').replace(/\u0002/g,'</span>');
+}
+$('btnPrompt').onclick = ()=>{
+  const missing = ['artifactName','era','keep','change','goodsType','usage'].filter(f=>!val(f)).length;
+  copyText(buildPrompt(true), missing ? '복사했어요. 빈칸 '+missing+'개는 채우면 더 좋아요' : '복사했어요! AI에 붙여 넣으세요');
+};
+
+/* ---------- 진행 표시 ---------- */
+function refresh(){
+  if(!S) return;
+  const n = REQUIRED.filter(filled).length;
+  $('barFill').style.width = (n/REQUIRED.length*100)+'%';
+  $('progText').textContent = '필수 ' + n + '/' + REQUIRED.length;
+  Object.entries(CARD_REQ).forEach(([k,fs])=>{
+    document.querySelector('[data-card="'+k+'"]').classList.toggle('done', fs.every(filled));
+  });
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const f = el.dataset.count; el.textContent = ($(f).value.length) + ' / ' + $(f).maxLength;
+  });
+  // 시안 도구
+  const tool = S.data.designTool || 'ChatGPT', hand = tool==='손그림';
+  document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on', b.dataset.tool===tool));
+  $('aiArea').classList.toggle('hidden', hand);
+  $('handArea').classList.toggle('hidden', !hand);
+  $('btnGpt').classList.toggle('hidden', tool!=='ChatGPT');
+  $('designNoteLabel').innerHTML = (hand ? '손그림에서 유물의 특징을 어떻게 살렸나요?' : 'AI 그림에서 내 기획과 다른 점, 고쳐 달라고 한 점') + '<span class="req">*</span>';
+  $('designNote').placeholder = hand ? '예: 달항아리의 살짝 비뚤어진 곡선을 그대로 따라 그렸다' : '예: 처음엔 무늬가 중국 도자기 같아서 유물처럼 하얗게 바꿔 달라고 했다';
+  renderPrompt();
+  // 마무리 순서
+  const submittedOk = !!(S.submittedAt && !S.changedAfterSubmit);
+  $('fin1').classList.toggle('ok', submittedOk);
+  $('fin1note').textContent = submittedOk ? '제출 완료 ('+S.submittedAt+')' : (S.submittedAt ? '고친 내용이 있어요. 아래 \'다시 제출\'을 눌러요.' : '기획안 이미지를 만들면 자동으로 제출돼요.');
+  $('fin2').classList.toggle('ok', !!S.fin.saved);
+  $('fin3').classList.toggle('ok', !!S.fin.padlet);
+  $('btnReopen').classList.toggle('hidden', !lastCard);
+  $('btnCard').textContent = S.cardMade ? '기획안 이미지 다시 만들기' : '기획안 이미지 만들기';
+  // 하단 상태
+  const st = $('submitStatus'), need = !!(S.submittedAt && S.changedAfterSubmit);
+  st.classList.toggle('need', need);
+  $('btnSubmit').classList.toggle('pulse', need);
+  if(need){ st.innerHTML = '<b>고친 내용이 있어요</b><br>다시 제출해야 선생님께 가요'; $('btnSubmit').textContent='다시 제출'; }
+  else if(S.submittedAt){ st.innerHTML = '<b>제출 완료 ✓</b> ' + S.submittedAt + '<br>고치면 다시 제출해 주세요'; $('btnSubmit').textContent='제출하기'; }
+  else { st.innerHTML = '<b>아직 제출 전</b><br>필수 ' + n + '/' + REQUIRED.length + ' 완료'; $('btnSubmit').textContent='제출하기'; }
+}
+
+/* ---------- 제출 ---------- */
+async function submit(silent){
+  if(!API_URL){ if(!silent) toast('선생님이 아직 제출 주소를 연결하지 않았어요'); return false; }
+  const left = REQUIRED.length - REQUIRED.filter(filled).length;
+  if(!silent && left>0 && !(await ask('필수 칸이 '+left+'개 비어 있어요.\n그래도 지금 제출할까요?','제출하기','더 쓰기'))) return false;
+  const btn=$('btnSubmit'); btn.disabled=true; btn.textContent='제출 중…';
+  let ok=false;
+  try{
+    const body = {action:'save', profile:S.profile, data:S.data, done:REQUIRED.filter(filled).length};
+    ['photo','aiImage'].forEach(f=>{ if(S.dirty[f]) body[f] = S[f] || 'DELETE'; });
+    let r = null;
+    for(let i=0;i<3;i++){
+      r = await (await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})).json();
+      if(r.error!=='busy') break;
+      btn.textContent='기다리는 중…';
+      await new Promise(res=>setTimeout(res, 2000 + Math.random()*3000));
+    }
+    if(r.ok){
+      S.submittedAt = r.savedAt || timeStr(new Date()); S.dirty={}; S.changedAfterSubmit=false; persist(); ok=true;
+      toast('제출 완료! 선생님께 전달됐어요');
+    } else if(r.error==='code'){ toast('복구 코드가 제출 기록과 달라요. 선생님께 말해 주세요'); }
+    else if(r.error==='name'){ toast('이 반·번호로 다른 이름이 제출되어 있어요'); }
+    else if(r.error==='busy'){ toast('제출이 몰렸어요. 잠시 뒤 다시 눌러 주세요'); }
+    else if(r.error==='photo'){ toast('사진을 저장하지 못했어요. 다시 눌러 주세요'); }
+    else { toast('제출하지 못했어요. 다시 눌러 주세요'); }
+  }catch(e){ toast('인터넷 연결을 확인하고 제출을 다시 눌러 주세요'); }
+  finally{ btn.disabled=false; refresh(); }
+  return ok;
+}
+$('btnSubmit').onclick = ()=> submit(false);
+
+/* ---------- 기획안 이미지 ---------- */
+const FONT_B = '"Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+const FONT_T = 'Jua, "Gowun Dodum", "Apple SD Gothic Neo", sans-serif';
+function F(size, weight){ return weight>=700 ? size+'px '+FONT_T : weight+' '+size+'px '+FONT_B; }
+function loadImg(src){ return new Promise(res=>{ if(!src) return res(null); const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; }); }
+function wrapLines(g, text, maxW){
+  const out=[]; (text||'').split('\n').forEach(para=>{
+    let line='';
+    for(const ch of para){
+      const t=line+ch;
+      if(g.measureText(t).width > maxW && line){
+        const sp=line.lastIndexOf(' ');
+        if(sp>line.length*0.5){ out.push(line.slice(0,sp)); line=line.slice(sp+1)+ch; }
+        else { out.push(line); line=ch; }
+      } else line=t;
+    }
+    out.push(line);
+  });
+  return out;
+}
+function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function drawContain(g,img,x,y,w,h){
+  g.save(); rr(g,x,y,w,h,22); g.fillStyle='#FFF3D6'; g.fill(); g.clip();
+  if(img){ const s=Math.min(w/img.width,h/img.height), dw=img.width*s, dh=img.height*s; g.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh); }
+  g.restore();
+  rr(g,x,y,w,h,22); g.lineWidth=4; g.strokeStyle='#2B2B2B'; g.stroke();
+}
+
+function renderCard(g, draw, imgs){
+  const W=1080, P=60, p=S.profile, CW=W-P*2;
+  let y=0;
+  const text=(str,x,yy,size,weight,color,align)=>{ if(!draw) return; g.font=F(size,weight); g.fillStyle=color; g.textAlign=align||'left'; g.fillText(str,x,yy); };
+  const para=(str,x,size,weight,color,maxW,lh)=>{ g.font=F(size,weight); const ls=wrapLines(g,str,maxW); ls.forEach(l=>{ y+=lh; text(l,x,y,size,weight,color); }); return ls.length; };
+
+  if(draw){ g.fillStyle='#1F6E5C'; g.fillRect(0,0,W,170); const band=[['#D9452B',18],['#F2B84B',12],['#2F5FA8',18],['#FFFFFF',6],['#3E9C7A',18],['#FFFFFF',6]]; let bx=0; while(bx<W){ for(const [c,w] of band){ g.fillStyle=c; g.fillRect(bx,170,w*1.4,16); bx+=w*1.4; } } g.fillStyle='#2B2B2B'; g.fillRect(0,186,W,4); }
+  text('중3 전환기 · 국립중앙박물관 연계 굿즈 기획', P, 66, 26, 500, 'rgba(255,255,255,.75)');
+  text('나만의 뮷즈 기획안', P, 128, 50, 800, '#ffffff');
+  if(S.showName) text(p.cls+'반 '+p.num+'번 '+p.name, W-P, 128, 32, 600, '#ffffff', 'right');
+  y=190+30;
+
+  para(val('productName')||'(제품 이름)', P, 68, 800, '#1F6E5C', CW, 82);
+  y+=8;
+  para('“'+(val('oneLine')||'역사 소개 한 줄')+'”', P, 34, 600, '#D9452B', CW, 50);
+  y+=34;
+
+  const big=600, gap=30, sx=P+big+gap, sw=W-P-sx, rowTop=y;
+  const hand = (S.data.designTool||'')==='손그림';
+  if(draw){
+    drawContain(g, imgs.ai, P, rowTop, big, big);
+    if(!imgs.ai) text('시안 없음', P+big/2, rowTop+big/2, 30, 600, '#9b9387', 'center');
+    const tag = hand ? '손그림 시안' : 'AI 굿즈 시안';
+    g.font=F(22,700); const tw=g.measureText(tag).width+32;
+    rr(g,P+18,rowTop+18,tw,44,22); g.fillStyle='#2F5FA8'; g.fill(); g.lineWidth=3; g.strokeStyle='#2B2B2B'; g.stroke(); text(tag,P+34,rowTop+48,22,700,'#fff');
+    drawContain(g, imgs.photo, sx, rowTop, sw, sw);
+    if(!imgs.photo) text('유물 사진 없음', sx+sw/2, rowTop+sw/2, 26, 600, '#9b9387', 'center');
+  }
+  y=rowTop+sw+10;
+  para('모티프 유물', sx, 24, 600, '#6f6a62', sw, 40);
+  para(val('artifactName')||'(유물 이름)', sx, 34, 800, '#2a2a2a', sw, 46);
+  para(val('era'), sx, 26, 500, '#6f6a62', sw, 40);
+  y=Math.max(y, rowTop+big)+44;
+
+  const section=(label, body, extra)=>{
+    if(draw){ g.font=F(24,800); const tw=g.measureText(label).width+30; rr(g,P,y,tw,42,21); g.fillStyle='#D9452B'; g.fill(); g.lineWidth=3; g.strokeStyle='#2B2B2B'; g.stroke(); text(label,P+15,y+30,24,800,'#fff'); }
+    y+=42+4;
+    para(body||'-', P, 31, 500, '#2a2a2a', CW, 48);
+    if(extra){ y+=4; para(extra, P, 24, 500, '#6f6a62', CW, 38); }
+    y+=34;
+  };
+  section('유물 이야기', val('history'), val('source') ? '근거: '+val('source') : '');
+  section('이 유물을 고른 이유', val('reason'));
+
+  const bw=(CW-24)/2, bx2=P+bw+24, top=y;
+  g.font=F(29,500);
+  const kl=wrapLines(g,val('keep')||'-',bw-48), cl=wrapLines(g,val('change')||'-',bw-48);
+  const bh=40+40+Math.max(kl.length,cl.length)*44+30;
+  if(draw){
+    rr(g,P,top,bw,bh,20); g.fillStyle='#E6F3EC'; g.fill(); g.lineWidth=3; g.strokeStyle='#2B2B2B'; g.stroke();
+    rr(g,bx2,top,bw,bh,20); g.fillStyle='#FDE9E4'; g.fill(); g.stroke();
+    text('남긴 것', P+24, top+52, 26, 800, '#1F6E5C');
+    text('바꾼 것', bx2+24, top+52, 26, 800, '#C23A22');
+    kl.forEach((l,i)=>text(l,P+24,top+100+i*44,29,500,'#2a2a2a'));
+    cl.forEach((l,i)=>text(l,bx2+24,top+100+i*44,29,500,'#2a2a2a'));
+  }
+  y=top+bh+40;
+
+  section('굿즈와 쓰임', (val('goodsType')||'-') + '  ·  ' + (val('usage')||'-'));
+  section(hand ? '시안에서 살린 점' : 'AI 시안 점검', val('designNote'), hand ? '' : '시안 제작: '+(S.data.designTool||'AI'));
+
+  y+=6;
+  if(draw){ g.fillStyle='#e2d8c6'; g.fillRect(P,y,CW,2); }
+  y+=44;
+  text('나만의 뮷즈 공모전 · 중3 전환기 국립중앙박물관 연계 활동', W/2, y, 22, 500, '#8A8478', 'center');
+  y+=50;
+  return y;
+}
+
+async function makeCard(){
+  const left = REQUIRED.length - REQUIRED.filter(filled).length;
+  if(left>0 && !(await ask('필수 칸이 '+left+'개 비어 있어요.\n빈 채로 기획안 이미지를 만들까요?','그래도 만들기','더 쓰기'))) return;
+  const btn=$('btnCard'); btn.disabled=true; btn.textContent='만드는 중…';
+  try{
+    try{ await Promise.all([document.fonts.load('40px Jua'),document.fonts.load('400 30px "Gowun Dodum"')]); }catch(e){}
+    const imgs = {ai: await loadImg(S.aiImage), photo: await loadImg(S.photo)};
+    const c=document.createElement('canvas'); c.width=1080; c.height=100;
+    const g=c.getContext('2d');
+    const H=Math.ceil(renderCard(g,false,imgs));
+    c.height=H;
+    g.fillStyle='#FFF8EC'; g.fillRect(0,0,1080,H);
+    renderCard(g,true,imgs);
+    const blob = await new Promise(res=>c.toBlob(res,'image/png'));
+    lastCard = blob;
+    S.cardMade = true; S.fin.saved=false; S.fin.padlet=false; persist(); refresh();
+    showCard(blob);
+    if(!(S.submittedAt && !S.changedAfterSubmit)) submit(true);   // 자동 제출
+  }catch(e){ toast('이미지를 만들지 못했어요. 다시 눌러 주세요'); }
+  finally{ btn.disabled=false; refresh(); }
+}
+function markSaved(){ S.fin.saved=true; persist(); refresh(); }
+function showCard(blob){
+  const fname = '뮷즈기획안_'+S.profile.cls+'-'+S.profile.num+'_'+S.profile.name+'.png';
+  const url = URL.createObjectURL(blob);
+  let file=null; try{ file = new File([blob], fname, {type:'image/png'}); }catch(e){}
+  const canShare = !!(file && navigator.canShare && navigator.canShare({files:[file]}));
+  const bg=modal('<img class="cardimg" alt="내 기획안 이미지">'
+    +'<div class="small">이미지를 <b>길게 눌러 \'사진에 저장\'</b>해도 돼요.</div>'
+    +'<div class="stack">'
+    +(canShare?'<button class="btn rust block" type="button" data-a="share">사진에 저장 / 공유하기</button>':'')
+    +'<a class="btn primary block" data-a="dl">이미지 내려받기</a>'
+    +'<button class="btn line block" type="button" data-a="done">저장했어요 (닫기)</button>'
+    +'<button class="btn plain" type="button" data-a="close">그냥 닫기</button></div>');
+  bg.querySelector('img').src=url;
+  const dl=bg.querySelector('[data-a=dl]'); dl.href=url; dl.download=fname; dl.onclick=()=>setTimeout(markSaved,300);
+  const sh=bg.querySelector('[data-a=share]');
+  if(sh) sh.onclick=async()=>{ try{ await navigator.share({files:[file], title:fname}); markSaved(); }catch(e){} };
+  const close=()=>{ bg.remove(); URL.revokeObjectURL(url); };
+  bg.querySelector('[data-a=done]').onclick=()=>{ markSaved(); close(); };
+  bg.querySelector('[data-a=close]').onclick=close;
+}
+$('btnPadlet').href = PADLET_URL;
+$('btnCard').onclick = makeCard;
+$('btnReopen').onclick = ()=>{ if(lastCard) showCard(lastCard); };
+$('btnTitle').onclick = ()=> copyText((val('productName')||'제품 이름')+' | '+S.profile.name, '제목을 복사했어요');
+$('btnPadlet').addEventListener('click', ()=>{ toast('패들렛에 올린 뒤 이 화면으로 돌아와요'); });
+$('btnPadletDone').onclick = ()=>{ S.fin.padlet=true; persist(); refresh(); toast('수고했어요! 이제 반 투표를 기다려요'); };
+
+/* ---------- 다시 쓰기 / 되돌리기 ---------- */
+$('btnReset').onclick = ()=>{
+  const bg=modal('<p>어디부터 다시 쓸까요?\n지우기 전 내용은 \'되돌리기\'로 다시 살릴 수 있어요.</p><div class="stack">'
+    +'<button class="btn primary block" type="button" data-a="plan">기획만 다시 쓰기<br><span style="font-weight:400;font-size:13px">1단계 유물 정보는 남기고 2~6단계를 비워요</span></button>'
+    +'<button class="btn warn block" type="button" data-a="all">전부 다시 쓰기<br><span style="font-weight:400;font-size:13px">사진까지 모두 비워요 (이름·복구 코드는 그대로)</span></button>'
+    +'<button class="btn line block" type="button" data-a="no">취소</button></div>');
+  const doReset=(all)=>{
+    lsSet(keyOf(S.profile)+'_bak', S);
+    if(all){ S.data={designTool:'ChatGPT'}; S.photo=''; S.dirty.photo=true; }
+    else { PLAN_FIELDS.forEach(f=>delete S.data[f]); S.data.designTool='ChatGPT'; }
+    S.aiImage=''; S.dirty.aiImage=true; S.cardMade=false; S.fin={saved:false,padlet:false}; lastCard=null;
+    if(S.submittedAt) S.changedAfterSubmit=true;
+    persist(); openSheet();
+    if(!all) setTimeout(()=>document.querySelector('[data-card="2"]').scrollIntoView({behavior:'smooth'}),50);
+    toast(all ? '처음부터 다시 시작해요' : '2단계부터 다시 기획해요');
+    bg.remove();
+  };
+  bg.querySelector('[data-a=plan]').onclick=()=>doReset(false);
+  bg.querySelector('[data-a=all]').onclick=()=>doReset(true);
+  bg.querySelector('[data-a=no]').onclick=()=>bg.remove();
+};
+$('btnUndo').onclick = async ()=>{
+  const bak = lsGet(keyOf(S.profile)+'_bak');
+  if(!bak){ $('undoBox').classList.add('hidden'); return; }
+  if(!(await ask('지우기 전 내용으로 되돌릴까요?\n지금 쓴 내용은 사라져요.','되돌리기'))) return;
+  const keepSubmit = {submittedAt:S.submittedAt};
+  S = normalize(bak); S.submittedAt = keepSubmit.submittedAt || S.submittedAt;
+  S.dirty = {photo:true, aiImage:true}; if(S.submittedAt) S.changedAfterSubmit=true;
+  lsDel(keyOf(S.profile)+'_bak'); persist(); openSheet(); toast('지우기 전 내용으로 되돌렸어요');
+};
+
+/* ---------- 나가기 ---------- */
+$('btnExit').onclick = async ()=>{
+  if(!(await ask('처음 화면으로 나갈까요?\n쓴 내용은 이 폰에 저장되어 있어요.','나가기'))) return;
+  persist(); S=null; lastCard=null;
+  try{ sessionStorage.removeItem(LS+'active'); }catch(e){}
+  ['lgCls','lgNum','lgName','lgCode'].forEach(id=>$(id).value='');
+  $('sheetView').classList.add('hidden'); $('dock').classList.add('hidden'); $('btnExit').classList.add('hidden');
+  $('loginView').classList.remove('hidden'); $('who').textContent='';
+  renderSaved();
+};
+
+/* ---------- 입력 중에는 아래 제출 바 숨기기 ---------- */
+const TYPE_SEL = 'input[type=text],input[type=number],input[type=tel],textarea';
+document.addEventListener('focusin', e=>{ if(e.target.matches(TYPE_SEL)) $('dock').classList.add('typing'); });
+document.addEventListener('focusout', ()=>{
+  setTimeout(()=>{ const a=document.activeElement; if(!a || !a.matches(TYPE_SEL)) $('dock').classList.remove('typing'); }, 120);
+});
+
+/* ---------- 처음 로드 ---------- */
+$('btnStart').onclick = start;
+$('lgCode').addEventListener('keydown', e=>{ if(e.key==='Enter') start(); });
+(function(){
+  let active = null;
+  try{ active = sessionStorage.getItem(LS+'active'); }catch(e){}
+  const rec = active ? lsGet(active) : null;
+  if(rec && rec.profile){ S = normalize(rec); openSheet(); toast('쓰던 내용을 이어서 열었어요'); return; }
+  renderSaved();
+})();
+</script>
+</body>
+</html>
